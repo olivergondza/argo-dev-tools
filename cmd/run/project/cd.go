@@ -186,7 +186,7 @@ func (opts *cdOpts) doApplyResources(cluster *cluster.KubeCluster) error {
 		}
 
 		for _, file := range files {
-			if err := cluster.KubectlProc("create", "-f", file).Run(); err != nil {
+			if err := cluster.KubectlProc("apply", "-f", file).Run(); err != nil {
 				return fmt.Errorf("failed deploying argo-cd manifests from %q: %s", file, err)
 			}
 		}
