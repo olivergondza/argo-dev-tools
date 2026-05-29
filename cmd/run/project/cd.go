@@ -98,11 +98,11 @@ func (opts *cdOpts) local() error {
 		return fmt.Errorf("failed deploying argo-cd manifests from %q: %s", manifestInstall, err)
 	}
 
+	argoCdSecret := waitForArgoCdAdminSecret(cluster)
+
 	if err := opts.doApplyResources(cluster); err != nil {
 		return err
 	}
-
-	argoCdSecret := waitForArgoCdAdminSecret(cluster)
 
 	phonyResources := []string{
 		"statefulset/argocd-application-controller",
