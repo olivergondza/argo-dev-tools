@@ -126,7 +126,7 @@ func (opts *cdOpts) local() error {
 
 	go authenticateArgocdCli(argoCdSecret)
 
-	opArgs := []string{"make", "start-local"}
+	opArgs := []string{"make", "start-local", "CI=true"}
 	if opts.progressiveSync {
 		opArgs = append(opArgs, "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_PROGRESSIVE_SYNCS=true")
 	}
